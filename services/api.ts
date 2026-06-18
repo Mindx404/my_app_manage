@@ -4,7 +4,6 @@ import { User, CreateUserInput, UpdateUserInput } from '../types/user';
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 
 export const api = {
-  // Employee methods
   getEmployees: async (): Promise<Employee[]> => {
     const response = await fetch(`${BASE_URL}/employees`);
     if (!response.ok) {
@@ -59,7 +58,6 @@ export const api = {
     }
   },
 
-  // User methods
   getUsers: async (): Promise<User[]> => {
     const response = await fetch(`${BASE_URL}/users`);
     if (!response.ok) {

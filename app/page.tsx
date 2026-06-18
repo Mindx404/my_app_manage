@@ -1,25 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-// Новичок обычно не использует алиасы и внешние сервисы, а пишет fetch прямо тут
 import Link from "next/link";
 import { Search, Plus, Edit2, Trash2, Mail } from "lucide-react";
 
 export default function EmployeeListPage() {
-  // Новичок часто использует any вместо интерфейсов
   const [data, setData] = useState<any[]>([]); 
   const [loading, setLoading] = useState(true);
   const [errorText, setErrorText] = useState<any>(null);
   
   const [searchText, setSearchText] = useState("");
-  // Дополнительные стейты для фильтрации и сортировки (новичок заводит кучу стейтов)
   const [selectedDepartment, setSelectedDepartment] = useState("");
   const [selectedPosition, setSelectedPosition] = useState("");
   const [sortBy, setSortBy] = useState("");
 
   useEffect(() => {
-    // Прямой запрос к API внутри компонента
-    console.log("Fetching data..."); // Оставленный console.log для дебага
+    console.log("Fetching data..."); 
     setLoading(true);
     
     let url = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL + "/employees" : "http://localhost:4000/employees";
@@ -40,7 +36,6 @@ export default function EmployeeListPage() {
       });
   }, []);
 
-  // Функция удаления без обработки ошибок и с обычным alert
   const deleteEmployee = (id: any) => {
     let yes = window.confirm("Вы точно хотите удалить этого сотрудника?");
     if (yes) {
@@ -50,7 +45,6 @@ export default function EmployeeListPage() {
       }).then((res) => {
         if (res.ok) {
           alert("Удалено!");
-          // Ручная фильтрация массива вместо запроса новых данных
           let newData = [];
           for(let i=0; i<data.length; i++) {
             if(data[i].id !== id) {
@@ -65,7 +59,6 @@ export default function EmployeeListPage() {
     }
   };
 
-  // Получение списка уникальных отделов (новичок делает это через простой цикл)
   let departmentsList: any[] = [];
   for (let i = 0; i < data.length; i++) {
     let dep = data[i].department;
@@ -74,7 +67,6 @@ export default function EmployeeListPage() {
     }
   }
 
-  // Получение списка уникальных должностей
   let positionsList: any[] = [];
   for (let i = 0; i < data.length; i++) {
     let pos = data[i].position;
@@ -83,12 +75,10 @@ export default function EmployeeListPage() {
     }
   }
 
-  // Сложная ручная фильтрация по поиску, отделу и должности
   let filteredArray = [];
   for (let i = 0; i < data.length; i++) {
     let emp = data[i];
     
-    // Проверка поиска
     let matchesSearch = false;
     if (searchText === "") {
       matchesSearch = true;
@@ -103,7 +93,6 @@ export default function EmployeeListPage() {
       }
     }
 
-    // Проверка отдела
     let matchesDep = false;
     if (selectedDepartment === "") {
       matchesDep = true;
@@ -111,7 +100,6 @@ export default function EmployeeListPage() {
       matchesDep = true;
     }
 
-    // Проверка должности
     let matchesPos = false;
     if (selectedPosition === "") {
       matchesPos = true;
@@ -124,7 +112,6 @@ export default function EmployeeListPage() {
     }
   }
 
-  // Сортировка массива (простой вариант, скопировано с хабра/стековерфлоу)
   if (sortBy === "name") {
     filteredArray.sort(function(a: any, b: any) {
       if (a.fullName?.toLowerCase() < b.fullName?.toLowerCase()) return -1;
@@ -145,12 +132,10 @@ export default function EmployeeListPage() {
     });
   }
 
-  // Примитивный UI для загрузки
   if (loading) {
     return <div style={{textAlign: "center", marginTop: "100px", fontSize: "24px", fontFamily: "Arial, sans-serif"}}>Загрузка... Пожалуйста, подождите...</div>;
   }
 
-  // Примитивный UI для ошибки
   if (errorText) {
     return (
       <div style={{color: "white", backgroundColor: "red", padding: "20px", margin: "20px", fontFamily: "Arial, sans-serif", borderRadius: "8px"}}>
@@ -161,8 +146,8 @@ export default function EmployeeListPage() {
     );
   }
 
-  return (
-    // Смесь Tailwind и inline-стилей
+  return ( 
+
     <div className="p-4" style={{ fontFamily: "Arial, sans-serif" }}>
       <div className="flex flex-col md:flex-row justify-between mb-8" style={{ borderBottom: "1px solid #ccc", paddingBottom: "10px" }}>
         <div>
@@ -170,7 +155,7 @@ export default function EmployeeListPage() {
           <p className="text-slate-500" style={{ marginTop: "5px" }}>Здесь отображаются все сотрудники компании</p>
         </div>
         <div style={{ marginTop: "15px" }}>
-          {/* Длинный список классов вместо @apply или отдельных компонентов */}
+          {}
           <Link href="/employees/add" className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded flex items-center gap-2" style={{ textDecoration: "none", width: "fit-content", fontSize: "15px", fontWeight: "bold" }}>
             <Plus size={18} />
             Добавить
@@ -188,12 +173,11 @@ export default function EmployeeListPage() {
             placeholder="Поиск по имени, email..." 
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
-            // Использование inline стилей для базовых вещей
             style={{ width: "100%", padding: "12px", paddingLeft: "40px", borderRadius: "8px", border: "1px solid #ccc", outline: "none", fontSize: "16px" }}
           />
         </div>
 
-        {/* Выпадающий список для отделов (новичок делает инлайновые стили) */}
+        {}
         <select 
           value={selectedDepartment} 
           onChange={(e) => setSelectedDepartment(e.target.value)}
@@ -205,7 +189,7 @@ export default function EmployeeListPage() {
           ))}
         </select>
 
-        {/* Выпадающий список для должностей */}
+        {}
         <select 
           value={selectedPosition} 
           onChange={(e) => setSelectedPosition(e.target.value)}
@@ -217,7 +201,7 @@ export default function EmployeeListPage() {
           ))}
         </select>
 
-        {/* Сортировка */}
+        {}
         <select 
           value={sortBy} 
           onChange={(e) => setSortBy(e.target.value)}
@@ -251,7 +235,6 @@ export default function EmployeeListPage() {
                 </tr>
               ) : (
                 filteredArray.map((item: any) => {
-                  // Новичок пишет логику цветов прямо в map вместо компонента Badge
                   let statusBg = "#e6fffa";
                   let statusColor = "#047857";
                   let statusText = "Активен";

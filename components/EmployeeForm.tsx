@@ -73,7 +73,7 @@ export function EmployeeForm({ initialData, onSubmit, title }: EmployeeFormProps
                 name="fullName"
                 value={formData.fullName}
                 onChange={handleChange}
-                placeholder="Иван Иванов"
+                placeholder="john doe"
                 className="input-field"
               />
             </div>
@@ -89,7 +89,7 @@ export function EmployeeForm({ initialData, onSubmit, title }: EmployeeFormProps
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="ivan@example.com"
+                placeholder="john@example.com"
                 className="input-field"
               />
             </div>
